@@ -105,12 +105,12 @@ substitutions:
   # a fallback: HA's time platform syncs the clock, and the `set_time_zone` API
   # action overwrites this at runtime (persisted). Grab yours from
   # https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
-  posix_timezone: "UTC0"
+posix_timezone: "EST5EDT,M3.2.0,M11.1.0"  # America/Montreal
 
   # One-shot "ready" chime played once the device connects to HA. Ships with the
   # repo (16 kHz mono, a few KB). Override with any URL or local file in your thin
   # config; the media player decodes MP3/FLAC/WAV.
-  boot_sound_file: https://github.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va/raw/main/base/sounds/startup.mp3
+boot_sound_file: https://github.com/bmatrix01/waveshare-esp32-s3-audio/raw/main/base/sounds/startfart.mp3
 
 esphome:
   name: ${name}
@@ -567,14 +567,8 @@ micro_wake_word:
   microphone: i2s_mics
   stop_after_detection: false
   models:
-    - model: https://github.com/esphome/micro-wake-word-models/raw/main/models/v2/alexa.json
-      id: alexa
     - model: https://github.com/esphome/micro-wake-word-models/raw/main/models/v2/okay_nabu.json
       id: okay_nabu
-    - model: https://github.com/esphome/micro-wake-word-models/raw/main/models/v2/hey_jarvis.json
-      id: hey_jarvis
-    - model: https://github.com/esphome/micro-wake-word-models/raw/main/models/v2/hey_mycroft.json
-      id: hey_mycroft
     # "Stop": not a wake word. Internal, so it is not offered in the "Wake word"
     # select, starts disabled and never saves its state. arm_stop_word enables
     # it only while a reply, announcement or timer alarm is playing; saying it
