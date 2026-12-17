@@ -35,9 +35,8 @@ You  ──▶  Waveshare ESP32-S3  ──▶  Home Assistant Assist
 
 ![Home Assistant entities, the LED ring animation picker, the media player and the wake-word controls](docs/features.jpg)
 
-- **Voice assistant**: on-device wake word via `micro_wake_word` (Alexa, Okay
-  Nabu, Hey Jarvis or Hey Mycroft, picked in Home Assistant), the full Home
-  Assistant Assist pipeline (STT / LLM / TTS), a wake beep and music ducking
+- **Voice assistant**: on-device wake word via `micro_wake_word` (Okay Nabu), the
+  full Home Assistant Assist pipeline (STT / LLM / TTS), a wake beep and music ducking
   while it listens.
 - **Echo cancellation**: the board's speaker loopback is the echo reference, so
   the device removes its own playback from the mic. The wake word works while
@@ -87,8 +86,8 @@ https://github.com/user-attachments/assets/3236cd4f-7184-4eee-a16a-0db6fe1603a3
    Install.
 4. In Home Assistant: the new ESPHome device appears, open **Configure** and
    assign an Assist pipeline.
-5. Say "Alexa". The ring should go violet (changeable with **Ring colour**).
-   To use another wake word, change **Wake word** on the device page (see [Wake words](#wake-words)).
+5. Say "Okay Nabu". The ring should go violet (changeable with **Ring colour**).
+   For a custom wake word, see [Custom wake word models](#custom-wake-word-models).
 
 The example config tracks `main` with `refresh: 0s`, so every build fetches the
 latest version. To update, just run `esphome run waveshare-va.yaml` (or
@@ -202,15 +201,15 @@ TDM frame, not verified physical capsule positions.
 
 ### Wake words
 
-The firmware ships four wake word models: `alexa` (the default), `okay_nabu`,
-`hey_jarvis` and `hey_mycroft`. Pick the active one with the **Wake
-word** select on the device page in Home Assistant; the choice is stored on the
-device and survives reboots and updates.
+The firmware ships the `okay_nabu` wake word model. It is selected with the
+**Wake word** control on the device page in Home Assistant; the choice is stored
+on the device and survives reboots and updates.
 
 If several satellites share one Home Assistant instance and can hear the same
-voice, give each a different wake word. Home Assistant ignores a wake word it
-already heard within the last two seconds, on any device, so two satellites on
-the same word cancel each other out (the second one beeps and does nothing).
+voice, configure a different custom wake word model on each. Home Assistant
+ignores a wake word it already heard within the last two seconds, on any device,
+so two satellites on the same word cancel each other out (the second one beeps
+and does nothing).
 
 ### Saying "Stop"
 
@@ -268,13 +267,13 @@ automation:
 
 ### Custom wake word models
 
-Any of the four slots can be replaced with any microWakeWord v2 model by
+The `okay_nabu` slot can be replaced with any microWakeWord v2 model by
 extending it by `id` in your own config:
 
 ```yaml
 micro_wake_word:
   models:
-    - id: !extend alexa
+    - id: !extend okay_nabu
       model: https://example.com/my_wake_word.json
       # probability_cutoff: 0.85   # optional, overrides the manifest default
 ```
@@ -285,9 +284,8 @@ sensitive* uses the default, *Moderately* and *Very sensitive* lower it step by
 step. For exact control, set the select to **Custom** and use the **Wake word
 threshold** slider, from 0.50 to 0.99. It applies to whichever wake word is
 active. Lower values trigger more easily and give more false activations. On
-first boot the slider starts at the active model's default cutoff; the models
-differ (0.90 for Alexa, 0.97 for Okay Nabu), so revisit it after changing the
-wake word.
+first boot the slider starts at the active model's default cutoff (0.97 for
+Okay Nabu).
 
 ## Claude Code skill
 
