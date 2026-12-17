@@ -105,12 +105,12 @@ substitutions:
   # a fallback: HA's time platform syncs the clock, and the `set_time_zone` API
   # action overwrites this at runtime (persisted). Grab yours from
   # https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
-posix_timezone: "EST5EDT,M3.2.0,M11.1.0"  # America/Montreal
+  posix_timezone: "EST5EDT,M3.2.0,M11.1.0"  # America/Montreal
 
   # One-shot "ready" chime played once the device connects to HA. Ships with the
   # repo (16 kHz mono, a few KB). Override with any URL or local file in your thin
   # config; the media player decodes MP3/FLAC/WAV.
-boot_sound_file: https://github.com/bmatrix01/waveshare-esp32-s3-audio/raw/main/base/sounds/startfart.mp3
+  boot_sound_file: https://github.com/bmatrix01/waveshare-esp32-s3-audio/raw/main/base/sounds/startfart.mp3
 
 esphome:
   name: ${name}

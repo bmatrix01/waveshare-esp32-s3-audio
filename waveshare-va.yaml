@@ -43,7 +43,7 @@ substitutions:
 
 packages:
   core:
-    url: https://github.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va
+    url: https://github.com/bmatrix01/waveshare-esp32-s3-audio
     ref: main
     files:
       - base/core.yaml
