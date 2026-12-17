@@ -209,7 +209,8 @@ esp32:
   flash_size: 16MB
   framework:
     type: esp-idf
-    version: recommended
+    # The pinned AEC component uses i2s_port_t, removed in ESP-IDF 6.
+    version: 5.5.2
     advanced:
       # aec_speexdsp accesses the I2S TDM driver directly, without i2s_audio.
       include_builtin_idf_components:
